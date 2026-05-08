@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlugNX — 법인 비대면 대출 운영 OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --dark: #101d33;
+  --blue: #1a5cff;
+  --blue-light: #3b82f6;
+  --accent: #00d4aa;
+  --accent2: #f59e0b;
+  --gray: #94a3b8;
+  --gray-light: #e2e8f0;
+  --white: #ffffff;
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+  transition: all 0.3s;
+}
+.nav-logo { font-weight:900; font-size:1.2rem; letter-spacing:-0.5px; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display:flex; gap:1.5rem; list-style:none; }
+.nav-links a {
+  color: var(--gray); text-decoration:none; font-size:0.85rem; font-weight:500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+@media(max-width:768px) { .nav-links { display:none; } }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background: radial-gradient(ellipse at 60% 40%, rgba(26,92,255,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 70%, rgba(0,212,170,0.08) 0%, transparent 50%);
+  animation: pulse 8s ease-in-out infinite alternate;
+}
+@keyframes pulse { from{opacity:0.6;transform:scale(1)} to{opacity:1;transform:scale(1.05)} }
+.hero-content { position:relative; max-width:900px; }
+.hero-badge {
+  display:inline-block; padding:0.4rem 1rem; border-radius:50px;
+  background: rgba(0,212,170,0.1); border:1px solid rgba(0,212,170,0.3);
+  color: var(--accent); font-size:0.8rem; font-weight:500; margin-bottom:1.5rem;
+}
+.hero h1 { font-size:3.5rem; font-weight:900; line-height:1.2; margin-bottom:1rem; letter-spacing:-1px; }
+.hero h1 .highlight { color: var(--accent); }
+.hero p { font-size:1.2rem; color:var(--gray); max-width:650px; margin:0 auto 2.5rem; }
+.hero-stats { display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+.hero-stat { text-align:center; }
+.hero-stat .num { font-size:2.2rem; font-weight:900; color:var(--accent); }
+.hero-stat .label { font-size:0.8rem; color:var(--gray); margin-top:0.2rem; }
+@media(max-width:768px) { .hero h1 { font-size:2rem; } }
+
+/* SECTIONS */
+section { padding: 6rem 2rem; position: relative; }
+.container { max-width:1100px; margin:0 auto; }
+.section-label {
+  display:inline-block; padding:0.3rem 0.8rem; border-radius:4px;
+  background: rgba(26,92,255,0.15); color:var(--blue-light);
+  font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+  margin-bottom:1rem;
+}
+.section-title {
+  font-size:2.2rem; font-weight:900; line-height:1.3;
+  margin-bottom:0.8rem; letter-spacing:-0.5px;
+}
+.section-sub { color:var(--gray); font-size:1rem; margin-bottom:3rem; max-width:700px; }
+.divider { width:60px; height:3px; background:var(--accent); margin:1.5rem 0; border-radius:2px; }
+
+/* CARDS */
+.cards { display:grid; gap:1.5rem; }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+@media(max-width:900px) { .cards-3,.cards-4 { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:600px) { .cards-2,.cards-3,.cards-4 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform:translateY(-4px); border-color:rgba(0,212,170,0.3); }
+.card-icon { font-size:2rem; margin-bottom:1rem; }
+.card h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.5rem; }
+.card p { font-size:0.9rem; color:var(--gray); line-height:1.6; }
+.card .tag {
+  display:inline-block; margin-top:0.8rem; padding:0.2rem 0.6rem;
+  border-radius:4px; font-size:0.7rem; font-weight:600;
+}
+.tag-blue { background:rgba(26,92,255,0.15); color:var(--blue-light); }
+.tag-green { background:rgba(0,212,170,0.15); color:var(--accent); }
+.tag-yellow { background:rgba(245,158,11,0.15); color:var(--accent2); }
+
+/* TABLE */
+.table-wrap { overflow-x:auto; margin:2rem 0; }
+table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+th { text-align:left; padding:0.8rem 1rem; background:rgba(26,92,255,0.1); color:var(--blue-light); font-weight:600; white-space:nowrap; }
+td { padding:0.8rem 1rem; border-bottom:1px solid var(--card-border); color:var(--gray-light); }
+tr:hover td { background:rgba(255,255,255,0.02); }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:2px; }
+.dot-full { background:var(--accent); }
+.dot-half { background:var(--gray); }
+.dot-empty { background:rgba(255,255,255,0.1); }
+
+/* PROCESS */
+.process { display:flex; gap:0; align-items:stretch; flex-wrap:wrap; margin:2rem 0; }
+.process-step {
+  flex:1; min-width:140px; padding:1.5rem 1rem; text-align:center;
+  background: var(--card-bg); border:1px solid var(--card-border);
+  position:relative;
+}
+.process-step:first-child { border-radius:12px 0 0 12px; }
+.process-step:last-child { border-radius:0 12px 12px 0; }
+.process-num {
+  width:28px; height:28px; border-radius:50%; background:var(--blue);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:0.75rem; font-weight:700; margin-bottom:0.5rem;
+}
+.process-step h4 { font-size:0.85rem; margin-bottom:0.3rem; }
+.process-step p { font-size:0.75rem; color:var(--gray); }
+.process-step.active { border-color:var(--accent); background:rgba(0,212,170,0.05); }
+.process-step.active .process-num { background:var(--accent); color:var(--navy); }
+
+/* COMPARE */
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin:2rem 0; }
+@media(max-width:700px) { .compare { grid-template-columns:1fr; } }
+.compare-col { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:2rem; }
+.compare-col h3 { font-size:1.1rem; margin-bottom:1rem; padding-bottom:0.8rem; border-bottom:1px solid var(--card-border); }
+.compare-col ul { list-style:none; }
+.compare-col li { padding:0.4rem 0; font-size:0.9rem; color:var(--gray-light); display:flex; gap:0.5rem; }
+.compare-col li::before { content:''; flex-shrink:0; width:6px; height:6px; border-radius:50%; margin-top:0.5rem; }
+.compare-good li::before { background:var(--accent); }
+.compare-bad li::before { background:#ef4444; }
+
+/* TIMELINE */
+.timeline { position:relative; padding-left:2rem; margin:2rem 0; }
+.timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--card-border); }
+.tl-item { position:relative; padding:0 0 2.5rem 1.5rem; }
+.tl-item::before {
+  content:''; position:absolute; left:-2rem; top:0.4rem;
+  width:14px; height:14px; border-radius:50%; border:2px solid var(--accent);
+  background:var(--navy);
+}
+.tl-item.active::before { background:var(--accent); }
+.tl-item h4 { font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
+.tl-item p { font-size:0.85rem; color:var(--gray); }
+.tl-item .tl-tag { font-size:0.75rem; color:var(--accent); font-weight:600; }
+
+/* METRIC */
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin:2rem 0; }
+@media(max-width:700px) { .metrics { grid-template-columns:repeat(2,1fr); } }
+.metric {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:12px; padding:1.5rem; text-align:center;
+}
+.metric .val { font-size:2rem; font-weight:900; color:var(--accent); }
+.metric .unit { font-size:0.9rem; color:var(--gray-light); }
+.metric .desc { font-size:0.75rem; color:var(--gray); margin-top:0.3rem; }
+
+/* CTA */
+.cta-section {
+  text-align:center; padding:6rem 2rem;
+  background: linear-gradient(135deg, rgba(26,92,255,0.1), rgba(0,212,170,0.08));
+  border-top:1px solid var(--card-border);
+}
+.cta-section h2 { font-size:2rem; font-weight:900; margin-bottom:1rem; }
+.cta-section p { color:var(--gray); margin-bottom:2rem; }
+.btn {
+  display:inline-block; padding:0.8rem 2rem; border-radius:8px;
+  font-weight:700; font-size:0.9rem; text-decoration:none;
+  transition:transform 0.2s;
+}
+.btn:hover { transform:translateY(-2px); }
+.btn-primary { background:var(--accent); color:var(--navy); }
+.btn-outline { border:1px solid var(--gray); color:var(--white); margin-left:1rem; }
+
+/* FOOTER */
+footer {
+  padding:2rem; text-align:center; font-size:0.8rem; color:var(--gray);
+  border-top:1px solid var(--card-border);
+}
+
+/* FADE IN */
+.fade-in { opacity:0; transform:translateY(30px); transition:opacity 0.6s, transform 0.6s; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Plug<span>NX</span></div>
+  <ul class="nav-links">
+    <li><a href="#positions">4대 포지션</a></li>
+    <li><a href="#market">시장 기회</a></li>
+    <li><a href="#compete">경쟁 우위</a></li>
+    <li><a href="#ktnet">KTNET 대체</a></li>
+    <li><a href="#multibank">멀티뱅크</a></li>
+    <li><a href="#tech">기술 해자</a></li>
+    <li><a href="#stp">STP 전략</a></li>
+    <li><a href="#finance">재무</a></li>
+    <li><a href="#action">실행</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">PlugNX &times; K-Bank Partnership</div>
+    <h1>법인 비대면 대출의<br><span class="highlight">운영 OS</span>를 만듭니다</h1>
+    <p>대출을 심사하거나 파는 회사가 아닙니다.<br>법인이 신청하고, 확인받고, 관리되는 전체 프로세스를 함께 설계하는 파트너입니다.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4</div><div class="label">핵심 포지션</div></div>
+      <div class="hero-stat"><div class="num">1.27억</div><div class="label">월 매출 목표 (원)</div></div>
+      <div class="hero-stat"><div class="num">3~5개월</div><div class="label">BEP 도달</div></div>
+      <div class="hero-stat"><div class="num">60억+</div><div class="label">3년차 연 매출 (원)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4대 포지션 -->
+<section id="positions">
+  <div class="container fade-in">
+    <div class="section-label">Core Positions</div>
+    <h2 class="section-title">4대 포지션 제안</h2>
+    <p class="section-sub">팩토리(기술) &times; 플러그(관계) &times; 케이뱅크(기존 파트너) = 복제 불가능한 3중 구조</p>
+    <div class="cards cards-4">
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>A. 지정대리인 영업</h3>
+        <p>인터넷은행이 구조적으로 만들 수 없는 "사람" 채널을 공식 운영. 금융혁신지원특별법 제25조 근거.</p>
+        <span class="tag tag-blue">건당 50만원 &times; 월 30건</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>B. 사후점검 BPO</h3>
+        <p>TranSafer AML 역량의 법인대출 확장. 자금용도 사후점검 — 금감원 검사 핵심 항목 대응.</p>
+        <span class="tag tag-green">월 고정 4,000만원 + 건당 3만원</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>C. 연체예방 모니터링</h3>
+        <p>케이뱅크 최대 두려움(NPL) 해결. 4단계 조기경보 시스템으로 목표 NPL 0.8% 이하.</p>
+        <span class="tag tag-yellow">월 고정 2,500만원 + 성과보수</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <h3>D. 법무 미들웨어</h3>
+        <p>KYB 인증 + 전자서명 + 법무사 매칭 + 등기 사후관리. 인증-서명-검증-모니터링 원스톱.</p>
+        <span class="tag tag-green">월 약 4,100만원</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 시장 기회 -->
+<section id="market" style="background:var(--dark)">
+  <div class="container fade-in">
+    <div class="section-label">Why Now</div>
+    <h2 class="section-title">5대 메가 트렌드가 시장을 연다</h2>
+    <div class="divider"></div>
+    <div class="cards cards-3" style="margin-top:2rem">
+      <div class="card">
+        <h3>법인 오픈뱅킹 확대</h3>
+        <p>2025.1 법인계좌 조회서비스 시작, 14개 은행 참여. 법인 마이데이터 생태계 확대 중.</p>
+      </div>
+      <div class="card">
+        <h3>KYB 디지털화</h3>
+        <p>IBK기업은행 법인 공공 마이데이터 최초 도입. 구비서류 간소화 본격화.</p>
+      </div>
+      <div class="card">
+        <h3>AI 법인심사 혁신</h3>
+        <p>KB AI 심사 40% 단축, 하나은행 30분→10초. AI기본법 시행으로 XAI 의무화.</p>
+      </div>
+      <div class="card">
+        <h3>가계대출 규제 강화</h3>
+        <p>DSR 규제, 주담대 한도 축소 → 은행들의 법인여신 다변화 압력 증가.</p>
+      </div>
+      <div class="card">
+        <h3>은행대리업 제도화</h3>
+        <p>2024.11 금융위 도입 방안 발표. 은행법 개정 추진 → 지정대리인 정식 제도화 임박.</p>
+      </div>
+      <div class="card">
+        <h3>인터넷은행 3사 법인 진출</h3>
+        <p>케이뱅크 2027 출시 / 카카오뱅크 기초체계 구축 / 토스뱅크 준비 중. 모두 파트너 필요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 케이뱅크 프로세스 & KTNET -->
+<section id="ktnet">
+  <div class="container fade-in">
+    <div class="section-label">KTNET Disruption</div>
+    <h2 class="section-title">케이뱅크 대출 프로세스 — KTNET을 대체한다</h2>
+    <p class="section-sub">KTNET은 전자계약+등기 중계를 독점. 법인대출은 "신규 구축"이므로 KTNET 없이 시작할 수 있다.</p>
+
+    <div class="process">
+      <div class="process-step"><div class="process-num">1</div><h4>대출신청</h4><p>케이뱅크 앱</p></div>
+      <div class="process-step"><div class="process-num">2</div><h4>KYB/심사</h4><p>NICE·KCB<br><b style="color:var(--accent)">+ PlugNX</b></p></div>
+      <div class="process-step"><div class="process-num">3</div><h4>담보감정</h4><p>공간의가치<br>PIPER AVM</p></div>
+      <div class="process-step active"><div class="process-num">4</div><h4>전자계약</h4><p><s style="color:#ef4444">KTNET</s><br><b style="color:var(--accent)">→ PlugNX</b></p></div>
+      <div class="process-step active"><div class="process-num">5</div><h4>등기</h4><p>다이렉트로<br><b style="color:var(--accent)">+ PlugNX</b></p></div>
+      <div class="process-step"><div class="process-num">6</div><h4>사후관리</h4><p><b style="color:var(--accent)">PlugNX BPO</b></p></div>
+    </div>
+
+    <div class="compare" style="margin-top:3rem">
+      <div class="compare-col compare-bad">
+        <h3 style="color:#ef4444">KTNET (현재)</h3>
+        <ul>
+          <li>공동인증서 기반 — 별도 앱 설치 + 인증서 발급 필수</li>
+          <li>전용 프로토콜 — 커스터마이징 어려움</li>
+          <li>전자서명만 담당 — KYB, AML은 별도 필요</li>
+          <li>건당 중계수수료 + 인증서 비용 발생</li>
+          <li>20년 레거시 시스템 (ActiveX 시대 설계)</li>
+          <li>법무사협회 독점 제휴 = 진짜 해자</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-good">
+        <h3 style="color:var(--accent)">PlugNX (대체)</h3>
+        <ul>
+          <li>민간인증 (카카오 4,000만 / 네이버) — 앱 설치 불필요</li>
+          <li>RESTful API — MSA 즉시 연동, 자유 커스터마이징</li>
+          <li>KYB + 전자서명 + 전자문서 + AML/FDS 원스톱</li>
+          <li>SaaS 유연 과금, 인증서 비용 0원</li>
+          <li>2020 전자서명법 개정 후 설계 — 민간인증 네이티브</li>
+          <li>법무사 직접 제휴로 법무인 플랫폼 우회</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray);font-size:0.85rem;margin-top:1rem">법적 근거: 2020.12 전자서명법 개정 → 민간전자서명 = 공인과 동일 법적 효력</p>
+  </div>
+</section>
+
+<!-- 경쟁 우위 -->
+<section id="compete" style="background:var(--dark)">
+  <div class="container fade-in">
+    <div class="section-label">Competitive Edge</div>
+    <h2 class="section-title">경쟁 우위 — 왜 PlugNX만 가능한가</h2>
+    <div class="divider"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>기준</th><th>PlugNX</th><th>KTNET</th><th>KICA</th><th>웹케시</th><th>헬프미</th><th>NICE/KCB</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>민간인증(카카오/네이버)</td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td></tr>
+          <tr><td>AML/FDS</td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td></tr>
+          <tr><td>전자서명/문서</td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td></tr>
+          <tr><td>법인 자금관리</td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td></tr>
+          <tr><td>인터넷은행 파트너십</td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td></tr>
+          <tr><td><b>풀스택 통합</b></td><td><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span><span class="dot dot-full"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td><td><span class="dot dot-empty"></span></td><td><span class="dot dot-half"></span><span class="dot dot-half"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--gray);font-size:0.85rem">개별 영역 강자는 많지만, 인증-서명-AML-모니터링 풀스택은 PlugNX만 가능</p>
+  </div>
+</section>
+
+<!-- 멀티뱅크 -->
+<section id="multibank">
+  <div class="container fade-in">
+    <div class="section-label">Multi-Bank Expansion</div>
+    <h2 class="section-title">멀티뱅크 확장 로드맵</h2>
+    <p class="section-sub">케이뱅크에서 시작하여 인터넷은행 3사, 나아가 시중은행까지</p>
+    <div class="cards cards-3">
+      <div class="card" style="border-left:3px solid var(--accent)">
+        <h3>Phase 1 — 케이뱅크</h3>
+        <p style="font-size:0.8rem;color:var(--accent);margin-bottom:0.5rem">2026 H1~H2</p>
+        <p>사후점검 BPO + 법무 미들웨어 MVP. 지정대리인 샌드박스 신청. 연체예방 파일럿.</p>
+        <p style="margin-top:0.8rem;font-weight:700;color:var(--accent)">월 1.27억원</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--blue-light)">
+        <h3>Phase 2 — 카카오뱅크</h3>
+        <p style="font-size:0.8rem;color:var(--blue-light);margin-bottom:0.5rem">2027 H1~H2</p>
+        <p>코인원-카카오뱅크 파트너십 레버리지. SOHO NPL 관리 → 법인 확장 패키지.</p>
+        <p style="margin-top:0.8rem;font-weight:700;color:var(--blue-light)">월 2.5억원 (합산)</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--accent2)">
+        <h3>Phase 3 — 토스뱅크 + 시중</h3>
+        <p style="font-size:0.8rem;color:var(--accent2);margin-bottom:0.5rem">2027 H2~2028</p>
+        <p>턴키 법인대출 미들웨어. 시중은행·지방은행 확장. SaaS 플랫폼 전환.</p>
+        <p style="margin-top:0.8rem;font-weight:700;color:var(--accent2)">연 60억원+</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 기술 해자 -->
+<section id="tech" style="background:var(--dark)">
+  <div class="container fade-in">
+    <div class="section-label">Tech Moat</div>
+    <h2 class="section-title">기술 해자 3층 구조</h2>
+    <p class="section-sub">시간이 지날수록 강해지는 3중 해자 — 데이터, 네트워크, 규제</p>
+    <div class="cards cards-3">
+      <div class="card" style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:0.5rem">📊</div>
+        <h3>1층: 데이터 해자</h3>
+        <p>등기소+DART+홈택스+은행 데이터가 파이프라인을 통과할수록 학습 축적. 후발주자는 이 데이터를 모을 수 없다.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:0.5rem">🔗</div>
+        <h3>2층: 네트워크 해자</h3>
+        <p>3개 은행 연결 시 "이미 검증된 플랫폼" 효과. 은행-법무사-감정평가사-보증기관 모두 연결 시 전환비용 극대화.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:0.5rem">🏛️</div>
+        <h3>3층: 규제 해자</h3>
+        <p>금융보안원 심의 + ISMS-P + 지정대리인 인가 = 후발주자 12~18개월 지연. TranSafer 검증 이력이 심의 단축의 핵심.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STP 전략 -->
+<section id="stp">
+  <div class="container fade-in">
+    <div class="section-label">STP Strategy</div>
+    <h2 class="section-title">STP 전략 — 타겟별 공략 순서</h2>
+    <div class="divider"></div>
+
+    <div class="timeline" style="margin-top:2rem">
+      <div class="tl-item active">
+        <div class="tl-tag">1차 타겟 — 0~6개월</div>
+        <h4>케이뱅크 &times; 사후점검 BPO + KYB</h4>
+        <p>기존 TranSafer 파트너. 보증서담보대출 50건 PoC. 여신기획부 + 리스크관리부 밀착. 월 2,150만원 → 5,600만원.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-tag">2차 타겟 — 7~12개월</div>
+        <h4>IBK기업은행 &times; KYB SaaS</h4>
+        <p>대형SI 벽 없는 유일한 대형은행. 법인 마이데이터+KYB 통합 솔루션. 케이뱅크 레퍼런스로 문을 연다. 월 +2,500만원.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-tag">3차 타겟 — 13~18개월</div>
+        <h4>카카오뱅크 &times; SOHO NPL + 법인 확장</h4>
+        <p>SOHO NPL 0.66% 악화 → 연체예방 먼저 해결. 코인원-카카오뱅크 파트너십 레버리지. 법인 CSS 데이터 공급. 월 +3,000만원.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem;margin-bottom:1.5rem">고객별 포지셔닝 메시지</h3>
+    <div class="cards cards-2">
+      <div class="card">
+        <h3 style="color:var(--accent)">케이뱅크에게</h3>
+        <p>"2027년 법인대출 출시를 위한 운영 파트너 — TranSafer로 검증된 신뢰, 법인 프로세스 전체를 함께 설계합니다"</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--blue-light)">IBK에게</h3>
+        <p>"법인 공공마이데이터의 다음 단계 — KYB 인증 자동화로 심사시간 70% 단축, 금감원 검사 대응력 강화"</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent2)">카카오뱅크에게</h3>
+        <p>"SOHO 3조원의 성장통을 잡고, 법인 여신의 기초를 함께 만듭니다 — AML 경험의 자연스러운 확장"</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--gray-light)">지방은행에게</h3>
+        <p>"자체 IT 역량 없이도 법인대출 디지털화 — 월 구독형 SaaS로 즉시 도입"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 재무 -->
+<section id="finance" style="background:var(--dark)">
+  <div class="container fade-in">
+    <div class="section-label">Financial Projection</div>
+    <h2 class="section-title">재무 시뮬레이션</h2>
+    <div class="divider"></div>
+
+    <h3 style="margin-bottom:1rem">4명 팀 현실 시나리오</h3>
+    <div class="metrics">
+      <div class="metric"><div class="val">6,000만</div><div class="unit">초기 투자</div><div class="desc">시스템+법무+영업</div></div>
+      <div class="metric"><div class="val">2,450만</div><div class="unit">월 고정비</div><div class="desc">인건비+운영비</div></div>
+      <div class="metric"><div class="val">7~8개월</div><div class="unit">BEP</div><div class="desc">흑자 전환</div></div>
+      <div class="metric"><div class="val">5,600만</div><div class="unit">12개월차 월 매출</div><div class="desc">BPO + KYB</div></div>
+    </div>
+
+    <h3 style="margin:2.5rem 0 1rem">매출 성장 경로</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>시점</th><th>BPO 매출</th><th>KYB 매출</th><th>합계</th><th>손익</th></tr></thead>
+        <tbody>
+          <tr><td>1~3개월</td><td>0원</td><td>0원</td><td>0원</td><td style="color:#ef4444">-2,450만/월</td></tr>
+          <tr><td>4개월 (파일럿)</td><td>2,000만</td><td>150만</td><td>2,150만</td><td style="color:#ef4444">-300만</td></tr>
+          <tr><td>7개월 (흑자전환)</td><td>3,000만</td><td>500만</td><td>3,500만</td><td style="color:var(--accent)">+1,050만</td></tr>
+          <tr><td>10개월</td><td>3,500만</td><td>800만</td><td>4,300만</td><td style="color:var(--accent)">+1,850만</td></tr>
+          <tr><td><b>12개월</b></td><td><b>4,000만</b></td><td><b>1,000만</b></td><td><b>5,000만</b></td><td style="color:var(--accent)"><b>+2,550만</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:2.5rem 0 1rem">멀티뱅크 확장 시나리오 (반기별)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>시점</th><th>케이뱅크</th><th>카카오뱅크</th><th>토스+기타</th><th>합계</th></tr></thead>
+        <tbody>
+          <tr><td>2026 H2</td><td>7.6억</td><td>-</td><td>-</td><td>7.6억</td></tr>
+          <tr><td>2027 H1</td><td>9억</td><td>3억</td><td>-</td><td>12억</td></tr>
+          <tr><td>2027 H2</td><td>10억</td><td>6억</td><td>2억</td><td>18억</td></tr>
+          <tr><td>2028 H1</td><td>12억</td><td>8억</td><td>5억</td><td>25억</td></tr>
+          <tr><td><b>2028 H2</b></td><td><b>13억</b></td><td><b>10억</b></td><td><b>7억</b></td><td><b>30억</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4명 팀 실행 -->
+<section id="action">
+  <div class="container fade-in">
+    <div class="section-label">4-Person Execution</div>
+    <h2 class="section-title">4명 팀 R&R + 성장 트리거</h2>
+    <div class="divider"></div>
+    <div class="cards cards-4">
+      <div class="card" style="border-top:3px solid var(--accent)">
+        <h3>대표 (CEO/CSO)</h3>
+        <p>케이뱅크 C레벨 관계<br>사업전략·의사결정<br>투자유치 IR<br>팩토리 협업 조율</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--blue-light)">
+        <h3>BD/영업 1명</h3>
+        <p>케이뱅크 실무 밀착<br>제안서·RFP 작성<br>보증기관 접촉<br><span style="color:var(--gray);font-size:0.8rem">월 600~700만원</span></p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--accent2)">
+        <h3>Ops/운영 1명</h3>
+        <p>사후점검 BPO 실무<br>법무사 연계 관리<br>금감원 보고 보조<br><span style="color:var(--gray);font-size:0.8rem">월 500~600만원</span></p>
+      </div>
+      <div class="card" style="border-top:3px solid #a855f7">
+        <h3>Product/개발 1명</h3>
+        <p>KYB MVP 개발<br>등기소/DART API 연동<br>TranSafer 확장<br><span style="color:var(--gray);font-size:0.8rem">월 600~700만원</span></p>
+      </div>
+    </div>
+
+    <h3 style="margin:3rem 0 1.5rem">4명 → 10명 성장 트리거</h3>
+    <div class="process">
+      <div class="process-step active"><div class="process-num">4</div><h4>시작</h4><p>대표+BD<br>+Ops+Dev</p></div>
+      <div class="process-step"><div class="process-num">5</div><h4>본계약 체결</h4><p>+BD 1명<br>(2호 영업)</p></div>
+      <div class="process-step"><div class="process-num">7</div><h4>월 5천만 돌파</h4><p>+Ops +Dev<br>(물량+멀티뱅크)</p></div>
+      <div class="process-step"><div class="process-num">9</div><h4>월 8천만 돌파</h4><p>+Ops +QA</p></div>
+      <div class="process-step"><div class="process-num">10</div><h4>2호 은행 계약</h4><p>+PM</p></div>
+    </div>
+    <p style="text-align:center;color:var(--accent);font-size:0.85rem;margin-top:1rem">매출 트리거 없이 채용 금지 — 고정비 선투자는 4명 팀의 생존을 위협한다</p>
+
+    <h3 style="margin:3rem 0 1.5rem">DO & DON'T</h3>
+    <div class="compare">
+      <div class="compare-col compare-good">
+        <h3 style="color:var(--accent)">DO ✅</h3>
+        <ul>
+          <li>BPO + KYB 2개 포지션만 집중</li>
+          <li>케이뱅크 1곳 올인 (6개월간)</li>
+          <li>보증서담보대출 1개 상품만 타겟</li>
+          <li>대표가 직접 영업</li>
+          <li>수작업 BPO로 먼저 시작</li>
+          <li>팩토리 개발 리소스 레버리지</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-bad">
+        <h3 style="color:#ef4444">DON'T ❌</h3>
+        <ul>
+          <li>4개 포지션 동시 추진</li>
+          <li>여러 은행 동시 영업</li>
+          <li>풀 플랫폼 먼저 개발</li>
+          <li>매출 없이 대규모 채용</li>
+          <li>완벽한 시스템 후 영업</li>
+          <li>65장 PPT 전체 실행</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>전략은 끝났다</h2>
+  <p>이번 주 케이뱅크에 전화하는 것부터 시작한다</p>
+  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+    <div style="text-align:left;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:1.5rem;max-width:500px">
+      <p style="font-weight:700;margin-bottom:0.8rem">8주 마스터플랜</p>
+      <p style="font-size:0.85rem;color:var(--gray-light)"><b style="color:var(--accent)">이번 주</b> — 케이뱅크 TranSafer 담당자에게 법인대출 미팅 요청</p>
+      <p style="font-size:0.85rem;color:var(--gray-light)"><b style="color:var(--accent)">2주 내</b> — BD 채용공고 게시 (은행 법인여신 3년+)</p>
+      <p style="font-size:0.85rem;color:var(--gray-light)"><b style="color:var(--accent)">4주 내</b> — 케이뱅크 첫 미팅 + 맞춤 제안서 제출</p>
+      <p style="font-size:0.85rem;color:var(--gray-light)"><b style="color:var(--accent)">6주 내</b> — MOU 초안 교환</p>
+      <p style="font-size:0.85rem;color:var(--gray-light)"><b style="color:var(--accent)">8주 내</b> — PoC 계약 체결 (보증서담보대출 50건)</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>CONFIDENTIAL — PlugNX &times; K-Bank Corporate Lending Strategy 2026</p>
+  <p style="margin-top:0.3rem">보난자플러그(PlugNX) | 모회사: 보난자팩토리 (디지털자산 Reg-Tech)</p>
+</footer>
+
+<script>
+// Fade-in on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// Nav shrink
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.height = window.scrollY > 50 ? '52px' : '64px';
+});
+</script>
+</body>
+</html>
